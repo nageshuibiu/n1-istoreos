@@ -59,6 +59,17 @@ jobs:
             fi
           done
 
+      - name: Verify slimmed packages absent
+        run: |
+          cd openwrt
+          for p in luci-app-cifs-mount luci-app-ddns luci-app-ddnsto luci-app-linkease luci-app-mergerfs luci-app-nfs luci-app-oaf luci-app-samba4 luci-app-wol luci-app-unishare; do
+            if grep -q "^CONFIG_PACKAGE_${p}=y" .config; then
+              echo "STILL SELECTED $p" && exit 1
+            else
+              echo "ABSENT $p"
+            fi
+          done
+
       - name: Download sources
         run: |
           cd openwrt
